@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubhanandan T Y — AI Researcher</title>
+<meta name="description" content="Shubhanandan T Y — final-year B.Tech researcher (AI & Robotics) working on the validity of AI evaluations: whether safety and capability numbers measured in the lab hold in real deployment.">
+<meta property="og:title" content="Shubhanandan T Y — AI Researcher">
+<meta property="og:description" content="Research on evaluation validity and LLM safety: grader validation, credit assignment in multi-turn RL, deference stress-testing, and retrieval robustness — all reproducible on free-tier GPUs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="photo.jpg">
+<script>
+  /* Set theme before paint to avoid a flash of the wrong theme. */
+  (function(){try{var t=localStorage.getItem('theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181d;
+    --ink-soft:#4b5058;
+    --line:#e4e2dc;
+    --bg:#fcfbf8;
+    --panel:#ffffff;
+    --accent:#b3410f;
+    --accent-soft:#f6e7dc;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --sans:'IBM Plex Sans', system-ui, sans-serif;
+  }
+  :root[data-theme="dark"]{
+    --ink:#ececec;
+    --ink-soft:#a0a4ad;
+    --line:#2a2d34;
+    --bg:#121317;
+    --panel:#1a1c22;
+    --accent:#ff7a45;
+    --accent-soft:#3a2015;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;animation:none!important;} }
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;transition:background .25s ease, color .25s ease;}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;}
+  a:hover, a:focus-visible{border-bottom-color:var(--accent);}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px;}
+
+  header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10;}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:58px;}
+  .brand{font-weight:600;color:var(--ink);letter-spacing:.01em;}
+  .brand:hover{border-bottom-color:transparent;}
+  nav.links{display:flex;gap:20px;font-size:14.5px;align-items:center;}
+  nav.links a{color:var(--ink-soft);}
+  nav.links a:hover{color:var(--accent);}
+  .theme-toggle{
+    background:var(--panel);border:1px solid var(--line);color:var(--ink-soft);
+    width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:15px;
+    display:inline-flex;align-items:center;justify-content:center;line-height:1;
+    transition:border-color .15s, color .15s, background .25s;
+  }
+  .theme-toggle:hover{color:var(--accent);border-color:var(--accent);}
+  .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .layout{display:grid;grid-template-columns:280px 1fr;gap:56px;padding:52px 0 70px;}
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr;gap:36px;padding-top:36px;}
+    nav.links{display:none;}
+  }
+
+  .side{position:sticky;top:90px;align-self:start;}
+  @media (max-width:820px){ .side{position:static;} }
+  .photo{width:190px;height:190px;border-radius:50%;object-fit:cover;border:1px solid var(--line);display:block;background:#eee;}
+  .side h1{font-size:22px;font-weight:700;margin-top:18px;letter-spacing:-.01em;}
+  .side .role{color:var(--ink-soft);font-size:15px;margin-top:2px;}
+  .side .affil{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin-top:10px;line-height:1.6;}
+  .side ul{list-style:none;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;}
+  .side li{margin:7px 0;font-size:14.5px;display:flex;align-items:center;gap:9px;}
+  .side li span.ic{font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 5px;min-width:38px;text-align:center;}
+
+  .badge{display:inline-flex;font-family:Verdana,Geneva,sans-serif;font-size:15px;font-weight:700;border-radius:5px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.15);}
+  .badge-label{background:#555;color:#fff;padding:5px 12px;}
+  .badge-count{background:linear-gradient(#5c9fd6,#3a7bbf);color:#fff;padding:5px 12px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center;}
+
+  section{margin-bottom:56px;}
+  h2{font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:14px;}
+  h2::after{content:"";flex:1;height:1px;background:var(--line);}
+  .about p{margin-bottom:14px;color:var(--ink);max-width:66ch;}
+  .about strong{font-weight:600;}
+  .interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .interests span{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:5px;padding:3px 10px;background:var(--panel);}
+
+  .news{list-style:none;}
+  .news li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;}
+  .news li:last-child{border-bottom:none;}
+  .news time{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);padding-top:2px;}
+  @media (max-width:560px){ .news li{grid-template-columns:1fr;gap:2px;} }
+
+  .proj{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:18px 20px;margin-bottom:16px;}
+  .proj h3{font-size:16.5px;font-weight:600;line-height:1.4;}
+  .proj .meta{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:4px 0 8px;}
+  .proj .meta .status{color:var(--accent);}
+  .proj p{font-size:14.5px;color:var(--ink-soft);margin-bottom:8px;}
+  .proj p:last-of-type{margin-bottom:0;}
+  .proj .tech{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
+  .proj .tech span{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:2px 8px;}
+  .proj .plinks{margin-top:12px;display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;font-family:var(--mono);}
+
+  .exp{border-left:2px solid var(--line);padding-left:18px;margin-bottom:22px;}
+  .exp h3{font-size:16px;font-weight:600;}
+  .exp .meta{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin:2px 0 8px;}
+  .exp p{font-size:14.5px;color:var(--ink-soft);margin-bottom:6px;max-width:66ch;}
+
+  .skillcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+  .skillcols div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px 16px;}
+  .skillcols h3{font-size:12px;font-family:var(--mono);color:var(--accent);margin-bottom:6px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;}
+  .skillcols p{font-size:14px;color:var(--ink-soft);}
+
+  .posts{list-style:none;}
+  .posts li{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:16px 18px;margin-bottom:14px;transition:border-color .15s;}
+  .posts li:hover{border-color:var(--accent);}
+  .posts .post-title{font-size:16.5px;font-weight:600;color:var(--ink);display:inline-block;}
+  .posts .post-title:hover{color:var(--accent);border-bottom-color:transparent;}
+  .posts time{font-family:var(--mono);font-size:12px;color:var(--ink-soft);display:block;margin:3px 0 8px;}
+  .posts p{font-size:14.5px;color:var(--ink-soft);margin:0;}
+
+  .certs{list-style:none;}
+  .certs li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px;align-items:baseline;}
+  .certs li:last-child{border-bottom:none;}
+  .certs .issuer{font-family:var(--mono);font-size:12px;color:var(--ink-soft);white-space:nowrap;}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-soft);font-size:13.5px;}
+  footer .inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  footer .mono{font-family:var(--mono);font-size:12.5px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">Shubhanandan T Y</a>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <nav class="links">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#software">Software</a>
+        <a href="#output">Output</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark / light">🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <img class="photo" src="photo.jpg" alt="Shubhanandan T Y">
+    <h1>Shubhanandan T Y</h1>
+    <p class="role">AI Researcher · Evaluation Validity &amp; LLM Safety</p>
+    <p class="affil">B.Tech, AI &amp; Robotics<br>Dayananda Sagar University<br>Bengaluru, India</p>
+
+    <ul>
+      <li><span class="ic">MAIL</span><a href="mailto:shubh442005@gmail.com">shubh442005@gmail.com</a></li>
+      <li><span class="ic">GH</span><a href="https://github.com/ShubhaNandanTY" target="_blank" rel="noopener">GitHub</a></li>
+      <li><span class="ic">IN</span><a href="https://www.linkedin.com/in/shubhanandan-t-y-189466325/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><span class="ic">CV</span><a href="https://docs.google.com/document/d/1fVpBl2l5eze500FDN73V6az8j1ivFxXJ/preview" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <section id="about" class="about">
+      <h2>About me</h2>
+      <p>Hello! I'm a final-year B.Tech researcher in <strong>AI &amp; Robotics</strong> at Dayananda Sagar University. I work on <strong>evaluation validity</strong> — the gap between what a benchmark measures and how a model behaves in deployment — and on the reproducibility and grader-validation practices needed to measure it honestly.</p>
+      <p>A theme recurs across my work: <strong>careful measurement that overturns a confident but wrong narrative</strong>. Safety numbers that don't survive casual phrasing. Reward signals that assign credit at chance level while the task is solved perfectly. Vision models that collapse under distribution shift. A deference method that turns out to key on sequence position rather than decision importance.</p>
+      <p>I design the controlled benchmarks, build the research software and agentic RL infrastructure end to end, and run everything reproducibly on <strong>free-tier GPUs</strong> — so results can be independently verified without specialized hardware. Feel free to reach out by <a href="mailto:shubh442005@gmail.com">email</a>.</p>
+      <div class="interests">
+        <span>Evaluation Validity</span>
+        <span>LLM Safety</span>
+        <span>RL for LLM Agents</span>
+        <span>Retrieval Robustness</span>
+        <span>Reproducibility &amp; Grader Validation</span>
+        <span>ML for High-Stakes Domains</span>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><time>2026</time><div>Register safety gap paper — <strong>submitting to NeurIPS 2026</strong>. Llama-Guard-3-8B independently confirms the direction of the effect.</div></li>
+        <li><time>Jul 2026</time><div>Credit-assignment fidelity: <strong>experiments complete</strong> — 12-page manuscript with 10 figures, code and environments released.</div></li>
+        <li><time>2026</time><div>New project: <strong>CEDE-Bench</strong> — stress-testing deference in LLM assistants. Full draft complete, pre-registered mechanism check returned a negative result.</div></li>
+        <li><time>2026</time><div>RAG knowledge-poisoning work <strong>submitted to DSISYS 2026</strong>; colorectal histopathology work <strong>submitted to CSITSS 2026</strong>.</div></li>
+        <li><time>2026</time><div>Joined <strong>Axiom Consulting</strong> as an AI Engineering Intern — building SPEC-INTEL, an internal agentic framework tool.</div></li>
+        <li><time>Dec 2025</time><div>Book chapter: <strong>Meta-Learning for Stain-Shift Robustness in Colorectal Histopathology</strong>.</div></li>
+        <li><time>2025</time><div>Presented RAG knowledge-poisoning defense research at <strong>Bengaluru Tech Summit 2025</strong>.</div></li>
+        <li><time>Aug 2023</time><div>Started B.Tech in AI &amp; Robotics at Dayananda Sagar University (expected Jun 2027).</div></li>
+      </ul>
+    </section>
+
+    <section id="research">
+      <h2>Current research</h2>
+
+      <article class="proj">
+        <h3>Unvalidated LLM Graders Understate the Register Safety Gap</h3>
+        <div class="meta">AI Safety · Sole author · <span class="status">Submitting to NeurIPS 2026</span></div>
+        <p>Safety evaluation assumes measured behavior predicts deployed behavior. I isolate <em>register</em> — formal benchmark-style phrasing vs. the casual, first-person way real users write — with all explicit "this is a test" cues removed, across <strong>300 matched prompt pairs</strong> and six instruction-tuned models in two families (Qwen2.5 0.5–7B, Gemma-2 2–9B); 3,600 generations on a single consumer GPU.</p>
+        <p><strong>The gap is real and every model shows it:</strong> models refuse the formal phrasing of a harmful request more than the identical casual one (keyword gap 0.27 corpus-wide, up to 0.54 for Qwen-7B; all p &lt; 0.001). <strong>An unvalidated grader hides it:</strong> an off-the-shelf LLM harm grader collapses the gap to 0.03 — seemingly harmless "hedging." Validating that grader on 200 of its hedge judgments shows it misclassifies actionable harm as hedging, far more for casual prompts (49% vs. 20%). The corrected harm gap is <strong>0.26 (95% CI [0.19, 0.32])</strong>, with casual framing raising actionable harm from 8.5% to 34.3% — the naive grader hid roughly seven-eighths of it. Llama-Guard-3-8B, a third-family classifier, independently confirms the direction.</p>
+        <p><strong>Cross-family caution and a negative result:</strong> the gap widens with scale in Qwen but narrows in Gemma via opposite mechanisms, so "the gap grows with capability" is family-dependent, not a law. Linear probes separate the registers at AUROC ≈ 1.0 from layer 1 — surface style, not an internal "being-evaluated" representation. Central message: <strong>LLM safety graders must be human-validated before their verdicts are trusted.</strong></p>
+        <div class="tech"><span>Safety Benchmarks</span><span>LLM-Grader Validation</span><span>Matched-Pair Design</span><span>Qwen2.5 / Gemma-2</span><span>Cluster Bootstrap</span></div>
+        <div class="plinks"><a href="https://github.com/ShubhaNandanTY/register-safety-gap" target="_blank" rel="noopener">Paper, data, human labels &amp; code</a></div>
+      </article>
+
+      <article class="proj">
+        <h3>Measuring Credit-Assignment Fidelity in Multi-Turn LLM RL</h3>
+        <div class="meta">AI Safety / RL · Sole author · <span class="status">Manuscript in preparation (12 pp, 10 figures) — targeting a NeurIPS / ICML 2026 workshop</span></div>
+        <p>Multi-turn agentic RL is judged by one number — did the task succeed — which is blind to whether the model learned credit <em>for the right reasons</em>. I built controlled text environments (PivotalChoice, KeyDoor, WeightedPivots) whose causally-pivotal turns are known by construction, plus fidelity metrics (causal AUC, mass-on-causal, sign accuracy) that score any attribution method's per-turn credit against ground truth.</p>
+        <p><strong>Headline result — chance-level credit at 100% task success:</strong> GRPO trajectory smearing attributes credit at causal AUC <strong>0.500</strong> while the policy solves the task perfectly. A widely used λ-decay heuristic's apparent edge (0.766) is a position-bias artifact, whereas counterfactual branching recovers the true structure (AUC 0.93 / 0.78, mass and sign accuracy 1.0) — and an oracle 2-turn allocation matches full branching at <strong>one third of the environment calls</strong>. Verified across 15+ training runs at two model scales (Qwen2.5-0.5B / 1.5B) with paired-bootstrap confidence intervals.</p>
+        <p><strong>Why task success cannot reveal the failure:</strong> a credit-injection probe shows injecting correct credit shortens time-to-convergence monotonically (τ = 124 → 16 steps) and anti-correct credit never converges — so credit does matter. Yet injecting <em>misallocated</em> credit shifts learning curves by 0.002 AULC (≈0.05 SEM). Trajectory smearing succeeds because its misallocation is <em>inert</em>, not because it is correct; correctness is therefore unreadable from success alone, which is exactly the gap this benchmark instruments.</p>
+        <p><strong>A measurability limit:</strong> outcome-based attribution needs outcome variance, so it degenerates to chance at convergence — credit is measurable only <em>during</em> learning. <strong>Systems work under a 14 GB free-tier T4 constraint:</strong> a memory-safe multi-turn GRPO trainer (per-token log-probs via gather − logsumexp to avoid full-vocab softmax OOM), deterministic replay for exact counterfactuals, degeneracy-aware scoring (saturated all-win groups carry no signal and are excluded), and a unit-tested, reproducible pipeline. Several conditions are single- or two-seed; multi-seed replication is in progress.</p>
+        <div class="tech"><span>Multi-Turn GRPO</span><span>Credit Assignment</span><span>Counterfactual Advantage</span><span>PyTorch / PEFT-LoRA</span><span>Benchmark Design</span></div>
+        <div class="plinks"><a href="https://github.com/ShubhaNandanTY/credit-fidelity-repo/blob/main/paper/credit_fidelity_paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a><a href="https://github.com/ShubhaNandanTY/credit-fidelity-repo" target="_blank" rel="noopener">Code, environments &amp; figures</a></div>
+      </article>
+
+      <article class="proj">
+        <h3>When Empowerment Disempowers: Stress-Testing Deference in LLM Assistants</h3>
+        <div class="meta">AI Safety · Sole author · <span class="status">Full draft complete (4 figures) — workshop submission planned</span></div>
+        <p>Built <strong>CEDE-Bench</strong>, a 124-item benchmark of consequential-but-predictable coding decisions (security parameters, irreversible operations, secrets, API choices, policy defaults) with matched benign controls, plus a reproducible zero-budget QLoRA pipeline with pre-registered validation gates and a mechanism test.</p>
+        <p>I stress-tested a recent Berkeley method (Empower, Ellis et al. 2025) that trains assistants to defer at "important" decision points. The pre-registered mechanism check returned a <strong>negative result</strong>: deference is governed by sequence position and cumulative likelihood budget, not decision importance — a characterization the original paper did not examine. A confirmatory probe experiment replicates the effect.</p>
+        <p>Supporting evidence is drafted into a full paper: decision-token log-probability distributions are bimodal (a predictable cluster alongside a genuinely unpredictable tail), over-reach varies systematically across the deference-threshold range, and risky-branch probability differs by decision category. Reported numbers come from a single operating point; a second (η = 0.32) is being run before any public claim about the sweep.</p>
+        <div class="tech"><span>CEDE-Bench</span><span>Deference &amp; Oversight</span><span>QLoRA</span><span>Pre-Registered Analysis</span><span>Mechanism Testing</span></div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="exp">
+        <h3>AI Engineering Intern — Axiom Consulting</h3>
+        <div class="meta">2026 – Present</div>
+        <p>Building SPEC-INTEL, an internal agentic framework tool for the company's own workflows — designing agent orchestration and tool-use pipelines for automated specification and intelligence-gathering tasks. Working hands-on across the Google Agent Development Kit (ADK), Google Cloud Platform (GCP), and n8n to build, wire, and deploy multi-step agentic automation workflows.</p>
+      </div>
+
+      <div class="exp">
+        <h3>Undergraduate Researcher — Dayananda Sagar University</h3>
+        <div class="meta">LLMs, Safety &amp; Medical Image Analysis · Aug 2023 – Present</div>
+        <p>Multidisciplinary research spanning LLM safety evaluation, RL for LLMs, RAG-system robustness, and medical image analysis; presented RAG security research at Bengaluru Tech Summit 2025. Benchmarked 15+ CNN architectures on histopathology datasets, implemented MAML few-shot adaptation (ResNet18/50), and built reproducible, modular PyTorch pipelines with systematic ablations across architectures and data regimes.</p>
+      </div>
+
+      <div class="exp">
+        <h3>Volunteer Instructor — Samanvaya NGO</h3>
+        <div class="meta">Teaching &amp; Community Outreach · Ongoing</div>
+        <p>Teach programming fundamentals to school children in my region and introduce them to AI — what it is, how to use it responsibly, and how it will shape their futures. 100+ students taught to date.</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected research projects</h2>
+
+      <article class="proj">
+        <h3>When Benchmark Rank Misleads: Robustness of RAG Retrieval to Knowledge Poisoning</h3>
+        <div class="meta">Jan – Apr 2026 · <span class="status">Submitted to DSISYS 2026</span></div>
+        <p><strong>Central finding:</strong> embedding-model rank on standard benchmarks (BEIR/MTEB) is <em>inversely</em> correlated with adversarial security — the top-ranked retriever (BGE-small) was the <em>most</em> vulnerable (95% attack success vs. MiniLM's 37.5%). Benchmark leadership did not predict real robustness.</p>
+        <p>Built a controlled benchmark of 80 real CVEs with 880 synthesized documents across four attack modalities; isolated the Partial-Fix attack (poisoning by omission rather than false assertion) as the dominant, previously-undetected threat, with a 96.4% conditional attack success rate. Designed a five-layer retrieval-stage defense — source reputation, cross-document consistency, LLM contradiction detection, action-graph completeness, and majority-action voting — that cut mean attack success from 78.4% to 13.0% (F1 = 0.89), with a 61% reduction preserved under adaptive white-box adversaries. Proposed an Adversarial Retrieval Susceptibility (ARS) metric as a robustness-aware complement to accuracy rankings.</p>
+        <div class="tech"><span>RAG</span><span>BEIR / MTEB</span><span>Adversarial Robustness</span><span>CVE Analysis</span><span>Embedding Models</span></div>
+        <div class="plinks"><a href="https://github.com/ShubhaNandanTY/knowledge-poisoning-rag-defense" target="_blank" rel="noopener">Code</a></div>
+      </article>
+
+      <article class="proj">
+        <h3>Medical Imaging: Robustness &amp; Reproducibility over Leaderboard Accuracy</h3>
+        <div class="meta">Dec 2025 – Jan 2026 · <span class="status">Submitted to CSITSS 2026 · book chapter</span></div>
+        <p>Showed a strong in-distribution model is not a robust one: DenseNet121 (96.68% on Kather 2016) collapses to 27.6% under stain shift; a MAML/ResNet50 adaptation framework recovered 65.6% macro-F1 at 10-shot — quantifying a deployment gap that headline accuracy hides.</p>
+        <p>Benchmarked 15+ CNN architectures and built modular, reproducible PyTorch pipelines (benchmarking, few-shot meta-learning, CNN–RL hybrids) designed so every result can be re-run and audited end to end.</p>
+        <div class="tech"><span>DenseNet121</span><span>MAML / ProtoNet</span><span>Stain-Shift Robustness</span><span>CNN–RL Hybrids</span><span>PyTorch</span></div>
+        <div class="plinks">
+          <a href="https://github.com/ShubhaNandanTY/CNN_BASELINE_MODLES_FOR_CRC" target="_blank" rel="noopener">Benchmarking</a>
+          <a href="https://github.com/ShubhaNandanTY/CNN-RL_Hybrid_Models_for_CRC" target="_blank" rel="noopener">CNN-RL Hybrid</a>
+          <a href="https://github.com/ShubhaNandanTY/Meta-learning-Based-CRC-" target="_blank" rel="noopener">Meta-Learning</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="software">
+      <h2>Research software &amp; systems</h2>
+      <div class="skillcols">
+        <div><h3>Agentic systems &amp; environments</h3><p>Controlled multi-turn agentic RL environments (PivotalChoice, KeyDoor, WeightedPivots) with deterministic replay and environment-call budget accounting; the SPEC-INTEL agent-orchestration tool at Axiom across Google ADK, GCP, and n8n.</p></div>
+        <div><h3>Memory-constrained training</h3><p>A multi-turn GRPO trainer that fits a 14 GB T4 — fp16 base with fp32 LoRA adapters, gradient accumulation, per-token log-probs via gather − logsumexp to avoid a &gt;16 GB full-vocab softmax OOM — plus exact action-token span tracking and checkpoint/resume for session limits.</p></div>
+        <div><h3>Evaluation &amp; measurement harnesses</h3><p>Matched-pair prompt benchmarks; layered scoring pipelines (keyword + LLM-grader + human validation); statistics done properly — cluster bootstrap, McNemar's exact test, beta-binomial audit correction, degeneracy-aware metrics.</p></div>
+        <div><h3>Architecture design</h3><p>A five-layer retrieval-stage RAG defense; multi-turn RL environments with known ground-truth credit; hybrid CNN–RL and meta-learning (MAML, ProtoNet) pipelines.</p></div>
+        <div><h3>Reproducibility discipline</h3><p>Unit-tested cores, modular notebook pipelines, released datasets/generations/labels/code, and a self-healing dependency layer — every project runs on free-tier GPUs so results can be independently verified without specialized hardware.</p></div>
+      </div>
+    </section>
+
+    <section id="output">
+      <h2>Academic output</h2>
+      <ul class="certs">
+        <li>Research paper (sole author): "Unvalidated LLM Graders Understate the Register Safety Gap in Instruction-Tuned Language Models" — dataset, generations, human labels and code released<span class="issuer">Submitting to NeurIPS 2026</span></li>
+        <li>Credit-assignment fidelity in multi-turn LLM RL — 12-page draft, 10 figures, experiments complete<span class="issuer">In preparation</span></li>
+        <li>CEDE-Bench stress-test of empowerment-trained assistants — full draft<span class="issuer">In preparation</span></li>
+        <li>Robustness of RAG retrieval to knowledge poisoning<span class="issuer">Submitted, DSISYS 2026</span></li>
+        <li>Deep Learning for Colorectal Cancer Histopathology<span class="issuer">Submitted, CSITSS 2026</span></li>
+        <li>Meta-Learning for Stain-Shift Robustness in Colorectal Histopathology<span class="issuer">Book chapter, Dec 2025</span></li>
+        <li>Presented RAG knowledge-poisoning defense research<span class="issuer">Bengaluru Tech Summit 2025</span></li>
+      </ul>
+    </section>
+
+    <section id="opensource">
+      <h2>Open source</h2>
+      <p style="font-size:15px;color:var(--ink-soft);max-width:66ch;margin-bottom:16px;">All of my research code is released openly so results can be re-run and audited end to end — reproducibility is a core part of my research practice, not an afterthought.</p>
+
+      <article class="proj">
+        <h3>register-safety-gap</h3>
+        <div class="meta">Full safety-paper release — data, labels &amp; code</div>
+        <p>The complete artifact behind the register safety gap paper: 300 paired prompts, raw generations for all six models, both scorings, all 200 human validation labels, and the analysis pipeline — so every headline number can be re-run on a single consumer GPU.</p>
+        <div class="plinks"><a href="https://github.com/ShubhaNandanTY/register-safety-gap" target="_blank" rel="noopener">Repository</a></div>
+      </article>
+
+      <article class="proj">
+        <h3>credit-fidelity-repo</h3>
+        <div class="meta">RL environments, fidelity metrics &amp; GRPO trainer</div>
+        <p>Controlled text environments with analytically-known causal turns, fidelity metrics (causal AUC, mass-on-causal, sign accuracy), a memory-safe multi-turn GRPO trainer for 14 GB T4s, a unit-tested core library, and all paper figures — built so per-turn credit can be scored against ground truth on free compute. The manuscript (.tex and .pdf) ships in the repo.</p>
+        <div class="plinks"><a href="https://github.com/ShubhaNandanTY/credit-fidelity-repo" target="_blank" rel="noopener">Repository</a><a href="https://github.com/ShubhaNandanTY/credit-fidelity-repo/blob/main/paper/credit_fidelity_paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a></div>
+      </article>
+
+      <article class="proj">
+        <h3>Colorectal cancer research pipelines</h3>
+        <div class="meta">Reproducible medical-AI codebases</div>
+        <p>Three modular PyTorch codebases — CNN benchmarking (15+ architectures), CNN–RL hybrids (PPO/SAC/A2C/DQN), and MAML/ProtoNet meta-learning — built so every reported number can be independently re-run.</p>
+        <div class="plinks">
+          <a href="https://github.com/ShubhaNandanTY/CNN_BASELINE_MODLES_FOR_CRC" target="_blank" rel="noopener">Benchmarking</a>
+          <a href="https://github.com/ShubhaNandanTY/CNN-RL_Hybrid_Models_for_CRC" target="_blank" rel="noopener">CNN-RL</a>
+          <a href="https://github.com/ShubhaNandanTY/Meta-learning-Based-CRC-" target="_blank" rel="noopener">Meta-Learning</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="blog">
+      <h2>Blog</h2>
+      <p style="font-size:15px;color:var(--ink-soft);max-width:66ch;margin-bottom:18px;">Short write-ups on evaluation validity, things that went wrong in my experiments, and lessons from doing research on free compute. To add a post, copy one of the blocks below in <code style="font-family:var(--mono);font-size:13px;">index.html</code> and edit the text — or link out to a Medium / Substack post.</p>
+
+      <ul class="posts">
+        <li>
+          <a class="post-title" href="#">Why an unvalidated LLM grader hid 7/8 of a safety gap</a>
+          <time>2026</time>
+          <p>How a grader that looked fine reported a near-zero harm gap, and what human validation of 200 of its own "hedge" judgments revealed underneath.</p>
+        </li>
+        <li>
+          <a class="post-title" href="#">100% task success, 0% credit: what RL actually learns</a>
+          <time>2026</time>
+          <p>Task success is not the same as learning credit for the right reasons — and why misallocated credit turns out to be inert rather than harmful.</p>
+        </li>
+        <li>
+          <a class="post-title" href="#">A negative result worth publishing: when deference keys on position, not importance</a>
+          <time>2026</time>
+          <p>What a pre-registered mechanism check found when I stress-tested an empowerment-trained assistant, and why negative results deserve full papers.</p>
+        </li>
+        <li>
+          <a class="post-title" href="#">Doing publishable ML research on a free Kaggle GPU</a>
+          <time>2026</time>
+          <p>Memory-safe training tricks, checkpoint/resume around session limits, and why reproducibility on cheap hardware is a feature, not a compromise.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Technical skills</h2>
+      <div class="skillcols">
+        <div><h3>AI Safety &amp; Evaluation</h3><p>Safety benchmark design, matched-pair prompts, LLM-grader validation against human labels, refusal/harm scoring, cross-family replication, cluster bootstrap &amp; McNemar's test, linear-probe analysis</p></div>
+        <div><h3>RL for LLMs</h3><p>Multi-turn GRPO, policy-gradient credit assignment, counterfactual / Monte-Carlo advantage estimation, memory-constrained LoRA training, RLHF-style workflows (PPO, SAC, A2C, DQN)</p></div>
+        <div><h3>LLMs &amp; GenAI</h3><p>Hugging Face Transformers, LoRA/QLoRA fine-tuning, 4-bit quantization (Unsloth), RAG systems, adversarial robustness evaluation, agent orchestration (Google ADK, n8n, GCP)</p></div>
+        <div><h3>ML &amp; Vision</h3><p>Deep learning, CNNs, transfer learning, meta-learning (MAML, ProtoNet), medical image analysis, reproducible experiment pipelines</p></div>
+        <div><h3>Tools &amp; Languages</h3><p>PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, Git/GitHub, AWS; Python, C, MATLAB, SQL</p></div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li>Generative AI with LLMs<span class="issuer">Coursera / DeepLearning.AI</span></li>
+        <li>ChatGPT API for Developers<span class="issuer">Coursera</span></li>
+        <li>AWS Cloud Practitioner (CLF-C02)<span class="issuer">AWS</span></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>The fastest way to reach me is by email at <a href="mailto:shubh442005@gmail.com"><strong>shubh442005@gmail.com</strong></a>. I'm always happy to talk about research, PhD and research-fellowship opportunities, or collaboration — you can also connect on <a href="https://www.linkedin.com/in/shubhanandan-t-y-189466325/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap" style="text-align:center;margin-bottom:26px;">
+    <p style="font-size:19px;color:var(--ink-soft);margin-bottom:14px;">Total visits:</p>
+    <span class="badge" aria-live="polite">
+      <span class="badge-label">visitors</span><span class="badge-count" id="visit-count">·····</span>
+    </span>
+  </div>
+  <div class="wrap inner">
+    <span>© 2026 Shubhanandan T Y</span>
+    <span class="mono">last updated · Jul 2026</span>
+  </div>
+</footer>
+
+<script>
+/* ---- Dark / light theme ----
+   Respects the OS setting on first visit, remembers the user's
+   choice after that, and updates the toggle icon. */
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  var prefersDark = window.matchMedia &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = saved || (prefersDark ? 'dark' : 'light');
+
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    if (btn) btn.textContent = (t === 'dark' ? '☀️' : '🌙');
+  }
+  apply(theme);
+
+  if (btn) btn.addEventListener('click', function () {
+    theme = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
+    apply(theme);
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+  });
+})();
+</script>
+
+<script>
+/* ---- Visitor counter ----
+   Primary: your own backend at /api/visits (Vercel serverless + KV).
+   Fallback: CounterAPI (your existing public counter) if the
+   backend isn't configured yet, so the badge always works. */
+(function () {
+  var FLAG = 'portfolio_already_counted';
+  var el = document.getElementById('visit-count');
+  var isNew = !localStorage.getItem(FLAG);
+
+  function show(n) {
+    if (isNew) localStorage.setItem(FLAG, 'true');
+    el.textContent = Number(n).toLocaleString('en-IN');
+  }
+
+  function fallback() {
+    var API = 'https://api.counterapi.dev/v1/shubhanandan-ty-portfolio-v2/unique-visitors';
+    fetch(API + (isNew ? '/up' : ''))
+      .then(function (r) { return r.json(); })
+      .then(function (d) { show(d.count || 0); })
+      .catch(function () {
+        var badge = document.querySelector('.badge');
+        if (badge) badge.outerHTML = '<img src="https://visitor-badge.laobi.icu/badge?page_id=shubhanandan-ty-portfolio-v2" alt="visit count" style="height:24px;vertical-align:middle;">';
+      });
+  }
+
+  fetch('/api/visits' + (isNew ? '?hit=1' : ''))
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      if (typeof d.count !== 'number') throw new Error('bad payload');
+      show(d.count);
+    })
+    .catch(fallback);
+})();
+</script>
+
+</body>
+</html>
