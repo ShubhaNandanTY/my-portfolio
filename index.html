@@ -76,10 +76,6 @@
   .side li { display: flex; align-items: center; gap: 9px; margin: 7px 0; font-size: 14.5px; }
   .side li .ic { min-width: 38px; padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-family: var(--mono); font-size: 11px; text-align: center; }
 
-  .badge { display: inline-flex; margin-top: 18px; border-radius: 5px; overflow: hidden; font-family: var(--mono); font-size: 13px; }
-  .badge-label { padding: 4px 10px; background: var(--ink-soft); color: var(--bg); }
-  .badge-count { padding: 4px 10px; background: var(--accent); color: var(--bg); font-weight: 500; }
-
   /* sections */
   section { margin-bottom: 56px; }
   h2 { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
@@ -149,10 +145,6 @@
       <li><span class="ic">GS</span><a href="https://scholar.google.com/citations?user=RL9n2ZIAAAAJ">Google Scholar</a></li>
       <li><span class="ic">ID</span><a href="https://orcid.org/0009-0006-2182-4510">ORCID</a></li>
     </ul>
-
-    <div class="badge">
-      <span class="badge-label">visitors</span><span class="badge-count" id="count">—</span>
-    </div>
   </aside>
 
   <main>
@@ -276,20 +268,6 @@
 
   </main>
 </div>
-
-<script>
-  // Ask the server to count this visit. The server decides whether it is a new
-  // person (cookie + bot check) and sends back the total. If the counter is not
-  // set up, or the page is opened as a plain file, the badge keeps its dash. It
-  // never shows a made-up number.
-  fetch('/api/visits', { method: 'POST' })
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(function (d) {
-      if (!(d.count > 0)) return;
-      document.getElementById('count').textContent = d.count.toLocaleString();
-    })
-    .catch(function () {});
-</script>
 
 <script>
   // The button shows the theme you would switch to, and the choice is remembered.
